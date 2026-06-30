@@ -1,0 +1,132 @@
+---
+import { contact, site } from "../data/site";
+---
+
+<section id="contacto" class="section">
+  <div class="container-x">
+    <div
+      class="framed card relative overflow-hidden p-8 sm:p-12 lg:p-16"
+      data-reveal
+    >
+      <div
+        class="dotgrid pointer-events-none absolute inset-0 opacity-40"
+        aria-hidden="true"
+      >
+      </div>
+
+      <div class="relative grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p class="label">contacto</p>
+          <h2 class="mt-6 text-3xl sm:text-4xl">{contact.title}</h2>
+          <p class="mt-6 max-w-md text-lg leading-relaxed muted">
+            {contact.body}
+          </p>
+          <p class="mt-8 font-mono text-sm">
+            <a
+              href={`mailto:${site.email}`}
+              class="text-accent hover:underline">{site.email}</a
+            >
+          </p>
+        </div>
+
+        <!-- Web3Forms: POST nativo (funciona sin JS) + mejora AJAX en contact.ts -->
+        <form
+          class="flex flex-col gap-5"
+          method="POST"
+          action="https://api.web3forms.com/submit"
+          data-contact-form
+          aria-label="Solicitar análisis inicial"
+        >
+          <input type="hidden" name="access_key" value={contact.web3formsKey} />
+          <input
+            type="hidden"
+            name="subject"
+            value="Nueva solicitud de análisis — web Rodrigo Faure"
+          />
+          <input type="hidden" name="from_name" value="Web Rodrigo Faure" />
+          <!-- Honeypot anti-spam: oculto a personas, tentador para bots -->
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="hidden"
+            style="display:none"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+          <div class="flex flex-col gap-2">
+            <label for="name" class="font-mono text-[0.72rem] uppercase tracking-widest muted">
+              Nombre
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              class="rounded-lg border border-line bg-bg-2 px-4 py-3 text-ink outline-none transition-colors placeholder:text-faint focus:border-accent focus:ring-1 focus:ring-accent/60"
+              placeholder="Tu nombre"
+            />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="email" class="font-mono text-[0.72rem] uppercase tracking-widest muted">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              spellcheck="false"
+              class="rounded-lg border border-line bg-bg-2 px-4 py-3 text-ink outline-none transition-colors placeholder:text-faint focus:border-accent focus:ring-1 focus:ring-accent/60"
+              placeholder="tucorreo@ejemplo.com"
+            />
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="message" class="font-mono text-[0.72rem] uppercase tracking-widest muted">
+              ¿Qué proceso quieres mejorar?
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              class="resize-y rounded-lg border border-line bg-bg-2 px-4 py-3 text-ink outline-none transition-colors placeholder:text-faint focus:border-accent focus:ring-1 focus:ring-accent/60"
+              placeholder="Cuéntame brevemente el contexto."></textarea>
+          </div>
+
+          <label class="flex items-start gap-3 text-sm muted">
+            <input
+              type="checkbox"
+              name="consent"
+              required
+              class="mt-1 h-4 w-4 accent-[var(--color-accent)]"
+            />
+            <span>
+              He leído y acepto la
+              <a href="/privacidad" class="text-accent hover:underline"
+                >política de privacidad</a
+              >.
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-primary mt-2 justify-center">
+            {contact.cta}
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p
+            data-form-status
+            role="status"
+            aria-live="polite"
+            class="min-h-[1.25rem] text-sm"
+          >
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

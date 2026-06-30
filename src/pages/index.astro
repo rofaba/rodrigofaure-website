@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import ProblemSection from "../components/ProblemSection.astro";
+import SolutionSection from "../components/SolutionSection.astro";
+import ServicesSection from "../components/ServicesSection.astro";
+import ProcessSection from "../components/ProcessSection.astro";
+import DifferentiatorSection from "../components/DifferentiatorSection.astro";
+import UseCasesSection from "../components/UseCasesSection.astro";
+import AboutSection from "../components/AboutSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <ProblemSection />
+    <SolutionSection />
+    <ServicesSection />
+    <ProcessSection />
+    <DifferentiatorSection />
+    <UseCasesSection />
+    <AboutSection />
+    <ContactSection />
+  </main>
+  <Footer />
+</BaseLayout>

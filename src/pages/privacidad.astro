@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="Política de privacidad · Rodrigo Faure"
+  description="Información sobre el tratamiento de datos personales recogidos en este sitio web."
+>
+  <Nav />
+  <main id="main" class="section">
+    <div class="container-x max-w-3xl">
+      <p class="label">legal</p>
+      <h1 class="mt-5 text-4xl">Política de privacidad</h1>
+
+      <div class="mt-10 flex flex-col gap-6 leading-relaxed muted">
+        <p>
+          <strong class="text-ink">Responsable del tratamiento:</strong>
+          {site.name} — <a href={`mailto:${site.email}`} class="text-accent"
+            >{site.email}</a
+          >. Datos fiscales: [pendiente].
+        </p>
+        <p>
+          <strong class="text-ink">Finalidad.</strong> Los datos facilitados a través
+          del formulario de contacto (nombre, email y mensaje) se utilizan únicamente
+          para responder a tu solicitud de análisis o consulta.
+        </p>
+        <p>
+          <strong class="text-ink">Legitimación.</strong> El consentimiento que prestas
+          al enviar el formulario y marcar la casilla de aceptación.
+        </p>
+        <p>
+          <strong class="text-ink">Conservación.</strong> Los datos se conservan el
+          tiempo necesario para atender tu solicitud y, en su caso, la relación profesional
+          derivada.
+        </p>
+        <p>
+          <strong class="text-ink">Destinatarios.</strong> No se ceden datos a terceros
+          salvo obligación legal. El envío del formulario puede gestionarse a través
+          de un proveedor de servicios de email [pendiente de definir].
+        </p>
+        <p>
+          <strong class="text-ink">Derechos.</strong> Puedes ejercer tus derechos de
+          acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo
+          a <a href={`mailto:${site.email}`} class="text-accent">{site.email}</a>.
+        </p>
+        <p class="text-sm text-faint">
+          Documento provisional. Debe revisarse con los datos reales y el proveedor
+          de formulario definitivo antes de la publicación.
+        </p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

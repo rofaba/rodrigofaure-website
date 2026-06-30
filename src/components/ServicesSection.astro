@@ -1,0 +1,46 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { services } from "../data/site";
+---
+
+<section id="servicios" class="section border-b border-line">
+  <div class="container-x">
+    <SectionHeader
+      index="03"
+      eyebrow="servicios"
+      title={services.title}
+      intro={services.intro}
+    />
+
+    <!-- Núcleo -->
+    <div class="mt-14 grid gap-4 sm:grid-cols-2" data-reveal-group>
+      {
+        services.core.map((s) => (
+          <article class="card framed flex flex-col p-7 sm:p-8" data-reveal>
+            <span class="font-mono text-[0.72rem] text-accent">{s.id}</span>
+            <h3 class="mt-5 text-xl">{s.title}</h3>
+            <p class="mt-3 leading-relaxed muted">{s.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Secundarios agrupados -->
+    <p class="mt-12 mb-4 font-mono text-[0.72rem] uppercase tracking-widest text-faint">
+      también
+    </p>
+    <div class="grid gap-4 sm:grid-cols-2" data-reveal-group>
+      {
+        services.secondary.map((s) => (
+          <article class="card flex flex-col p-6" data-reveal>
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono text-[0.72rem] text-faint">{s.id}</span>
+              <h3 class="text-base">{s.title}</h3>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed muted">{s.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

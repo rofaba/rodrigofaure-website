@@ -1,0 +1,17 @@
+---
+interface Props {
+  index: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+}
+const { index, eyebrow, title, intro } = Astro.props;
+---
+
+<div class="max-w-2xl" data-reveal>
+  <p class="label">
+    <span class="font-bold">{index}</span> / {eyebrow}
+  </p>
+  <h2 class="mt-5 text-3xl sm:text-4xl md:text-[2.75rem]">{title}</h2>
+  {intro && <p class="mt-5 text-lg muted">{intro}</p>}
+</div>

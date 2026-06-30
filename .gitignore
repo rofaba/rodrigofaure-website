@@ -1,0 +1,17 @@
+# build output
+dist/
+# astro
+.astro/
+# deps
+node_modules/
+# env
+.env
+.env.production
+# logs
+npm-debug.log*
+# os / editor
+.DS_Store
+Thumbs.db
+
+# claude code local settings (personales, no se versionan)
+.claude/settings.local.json

@@ -1,0 +1,46 @@
+---
+import { site, nav } from "../data/site";
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md"
+>
+  <nav
+    class="container-x flex h-16 items-center justify-between gap-4"
+    aria-label="Principal"
+  >
+    <a href="#top" class="group flex items-center gap-3">
+      <span
+        class="grid h-7 w-7 place-items-center rounded-[6px] border border-line-strong text-accent"
+        aria-hidden="true"
+      >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M1 7h12M7 1v12" stroke="currentColor" stroke-width="1" />
+          <circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1" />
+        </svg>
+      </span>
+      <span class="font-display text-[0.95rem] font-medium tracking-tight"
+        >{site.name}</span
+      >
+    </a>
+
+    <ul class="hidden items-center gap-7 md:flex">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="font-mono text-[0.78rem] uppercase tracking-wider text-muted transition-colors hover:text-ink"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a href="#contacto" class="btn btn-primary text-[0.74rem]">
+      Solicitar análisis
+    </a>
+  </nav>
+</header>

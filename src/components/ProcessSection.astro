@@ -1,0 +1,46 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { process } from "../data/site";
+---
+
+<section id="proceso" class="section dotgrid border-b border-line">
+  <div class="container-x">
+    <SectionHeader
+      index="04"
+      eyebrow="cómo trabajo"
+      title={process.title}
+      intro={process.intro}
+    />
+
+    <ol class="relative mt-16 pl-10 sm:pl-14" data-reveal-group data-process>
+      <!-- Rail vertical + haz (la posición del haz se liga al scroll) -->
+      <div
+        class="absolute left-[14px] top-2 bottom-2 w-px bg-line-strong sm:left-5"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="scanbeam absolute left-[12px] top-2 h-20 w-[3px] opacity-80 sm:left-[18px]"
+        data-beam
+        aria-hidden="true"
+      >
+      </div>
+
+      {
+        process.steps.map((step) => (
+          <li class="group relative pb-12 last:pb-0" data-reveal data-step>
+            <span
+              class="step-num absolute -left-10 top-0 grid h-7 w-7 place-items-center rounded-full border border-line-strong bg-bg font-mono text-[0.72rem] text-accent sm:-left-14"
+              data-step-num
+              aria-hidden="true"
+            >
+              {step.id}
+            </span>
+            <h3 class="text-xl">{step.title}</h3>
+            <p class="mt-2 max-w-xl leading-relaxed muted">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

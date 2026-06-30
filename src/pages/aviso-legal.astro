@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="Aviso legal · Rodrigo Faure"
+  description="Aviso legal e información del responsable del sitio web."
+>
+  <Nav />
+  <main id="main" class="section">
+    <div class="container-x max-w-3xl">
+      <p class="label">legal</p>
+      <h1 class="mt-5 text-4xl">Aviso legal</h1>
+
+      <div class="mt-10 flex flex-col gap-6 leading-relaxed muted">
+        <p>
+          <strong class="text-ink">Titular:</strong> {site.name}<br />
+          <strong class="text-ink">Contacto:</strong>
+          <a href={`mailto:${site.email}`} class="text-accent">{site.email}</a><br
+          />
+          <strong class="text-ink">Domicilio / NIF:</strong> [pendiente — completar
+          con datos fiscales]
+        </p>
+        <p>
+          Este sitio web tiene como finalidad ofrecer información sobre los
+          servicios profesionales de {site.name} ({site.role}). El acceso y uso
+          del sitio implica la aceptación de las presentes condiciones.
+        </p>
+        <p>
+          <strong class="text-ink">Propiedad intelectual.</strong> Los contenidos
+          de este sitio (textos, diseño y código) pertenecen a su titular, salvo
+          indicación contraria, y no pueden reproducirse sin autorización.
+        </p>
+        <p>
+          <strong class="text-ink">Responsabilidad.</strong> El titular no se hace
+          responsable del mal uso de los contenidos ni de daños derivados del uso
+          del sitio.
+        </p>
+        <p class="text-sm text-faint">
+          Documento provisional. Debe revisarse y completarse con los datos
+          fiscales reales antes de la publicación.
+        </p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

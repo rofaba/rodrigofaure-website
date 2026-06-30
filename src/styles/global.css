@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+/* Fuentes self-hosted (sin llamadas externas → privacidad RGPD + rendimiento) */
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* Estética: instrumento de diagnóstico / escáner. Charcoal con leve   */
+/* subtono frío + un único acento cian apagado. Blanco ligeramente     */
+/* cálido para evitar el look frío-sintético genérico de IA.           */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #0a0d11;
+  --color-bg-2: #0e1217;
+  --color-surface: #12171e;
+  --color-surface-2: #19202a;
+  --color-line: rgba(150, 170, 182, 0.12);
+  --color-line-strong: rgba(150, 170, 182, 0.24);
+  --color-ink: #eaedf0;
+  --color-muted: #8b96a2;
+  --color-faint: #747e8a; /* AA (>=4.5:1) sobre el fondo para texto pequeño */
+  --color-accent: #54c6d8;
+  --color-accent-strong: #8be3f0;
+
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: dark; /* UI nativa (scrollbars, autofill, controles) en oscuro */
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* compensa la nav fija al saltar por anclas */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Evita el retardo de doble-tap (zoom) en móvil sobre elementos interactivos */
+  a,
+  button,
+  input,
+  textarea,
+  label {
+    touch-action: manipulation;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #05222a;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Componentes / utilidades de marca                                   */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 11vw, 9rem);
+    position: relative;
+  }
+
+  /* Etiqueta tipo "readout" del instrumento */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .label::before {
+    content: "";
+    width: 1.6rem;
+    height: 1px;
+    background: var(--color-accent);
+    opacity: 0.7;
+  }
+
+  .muted {
+    color: var(--color-muted);
+  }
+
+  /* Retícula de calibración muy tenue */
+  .dotgrid {
+    background-image: radial-gradient(
+      var(--color-line-strong) 1px,
+      transparent 1px
+    );
+    background-size: 30px 30px;
+    background-position: center;
+  }
+
+  .gridlines {
+    background-image:
+      linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Tarjeta con marcas de registro diagonales (vernáculo de instrumento) */
+  .card {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.35s ease,
+      transform 0.35s ease,
+      background 0.35s ease;
+  }
+
+  .card:hover {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface-2);
+    transform: translateY(-2px);
+  }
+
+  .framed::before,
+  .framed::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    opacity: 0.45;
+    transition: opacity 0.35s ease;
+  }
+
+  .framed::before {
+    top: 9px;
+    left: 9px;
+    border-top: 1px solid var(--color-accent);
+    border-left: 1px solid var(--color-accent);
+  }
+
+  .framed::after {
+    bottom: 9px;
+    right: 9px;
+    border-bottom: 1px solid var(--color-accent);
+    border-right: 1px solid var(--color-accent);
+  }
+
+  .card:hover.framed::before,
+  .card:hover.framed::after {
+    opacity: 1;
+  }
+
+  /* Botones */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 1.4rem;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      transform 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: #05222a;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-strong);
+  }
+
+  .btn-ghost {
+    border-color: var(--color-line-strong);
+    color: var(--color-ink);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  /* Línea/haz de escáner estático (placeholder; se anima en fases posteriores) */
+  .scanbeam {
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-accent) 45%,
+      var(--color-accent-strong) 50%,
+      var(--color-accent) 55%,
+      transparent
+    );
+    box-shadow: 0 0 24px 1px rgba(84, 198, 216, 0.35);
+  }
+
+  .hairline {
+    border-color: var(--color-line);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Estado inicial de los reveals.                                      */
+/* Solo se ocultan si hay JS Y el usuario permite movimiento           */
+/* (la clase `js-anim` la añade un script inline en el <head>).        */
+/* Sin JS o con reduced-motion → el contenido se muestra completo.     */
+/* ------------------------------------------------------------------ */
+.js-anim [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: opacity, transform;
+}
+
+/* Entrada del hero por CSS (no espera a GSAP → no penaliza el LCP). */
+.js-anim [data-hero] {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heroIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Escáner del hero: el canvas solo se muestra cuando el script confirma que
+   está activo (clase `scanner-on`). Si no, queda el fallback estático. */
+[data-scanner-canvas] {
+  display: none;
+}
+.scanner-on [data-scanner-canvas] {
+  display: block;
+}
+.scanner-on [data-scanner-fallback] {
+  display: none;
+}
+
+/* Paso del proceso "activado" por el haz vertical */
+.step-num {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+[data-step].is-active .step-num {
+  background: var(--color-accent);
+  color: #05222a;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 16px 1px rgba(84, 198, 216, 0.35);
+}
+
+/* Mensajes de estado del formulario */
+[data-form-status][data-kind="ok"] {
+  color: var(--color-accent);
+}
+[data-form-status][data-kind="err"] {
+  color: #f0a3a3;
+}

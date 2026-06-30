@@ -1,0 +1,28 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { useCases } from "../data/site";
+---
+
+<section id="ejemplos" class="section border-b border-line">
+  <div class="container-x">
+    <SectionHeader
+      index="05"
+      eyebrow="ejemplos"
+      title={useCases.title}
+      intro={useCases.intro}
+    />
+
+    <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+      {
+        useCases.items.map((item, i) => (
+          <li class="card flex items-start gap-4 p-6" data-reveal>
+            <span class="mt-0.5 font-mono text-[0.72rem] text-accent">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span class="text-[0.95rem] leading-relaxed">{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

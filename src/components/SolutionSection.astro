@@ -1,0 +1,54 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { solution } from "../data/site";
+---
+
+<section id="solucion" class="section border-b border-line">
+  <div class="container-x">
+    <SectionHeader
+      index="02"
+      eyebrow="la solución"
+      title={solution.title}
+      intro={solution.intro}
+    />
+
+    <div
+      class="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2"
+      data-reveal-group
+    >
+      <!-- Antes -->
+      <div class="bg-bg p-8 md:p-10" data-reveal>
+        <p class="font-mono text-[0.72rem] uppercase tracking-widest text-faint">
+          antes
+        </p>
+        <ul class="mt-6 flex flex-col gap-3">
+          {
+            solution.before.map((item) => (
+              <li class="flex items-center gap-3 text-muted">
+                <span class="h-px w-5 bg-faint" aria-hidden="true" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Después -->
+      <div class="bg-surface p-8 md:p-10" data-reveal>
+        <p class="font-mono text-[0.72rem] uppercase tracking-widest text-accent">
+          después
+        </p>
+        <ul class="mt-6 flex flex-col gap-3">
+          {
+            solution.after.map((item) => (
+              <li class="flex items-center gap-3 text-ink">
+                <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
