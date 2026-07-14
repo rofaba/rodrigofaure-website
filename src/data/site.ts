@@ -182,5 +182,5 @@ export const contact = {
   cta: "Solicitar análisis inicial",
   // Access key pública de Web3Forms (se expone en cliente por diseño; es seguro).
   // Consíguela gratis en https://web3forms.com poniendo tu email y pégala aquí.
-  web3formsKey: "REEMPLAZA_CON_TU_ACCESS_KEY",
+  web3formsKey: "44ef686d-26d1-458f-8cb6-cad41d9f6549",
 };
