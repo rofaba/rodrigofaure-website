@@ -6,7 +6,7 @@ export const site = {
   role: "Software · Automatización · Datos · IA aplicada",
   location: "Málaga, España",
   email: "rodrigofaure@gmail.com",
-  linkedin: "#", // placeholder — pendiente URL real
+  linkedin: "https://www.linkedin.com/in/rodrigofaure",
   tagline: "Escáner digital de procesos",
 };
 
